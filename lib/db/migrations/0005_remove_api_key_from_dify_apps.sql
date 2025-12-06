@@ -1,0 +1,1 @@
+ALTER TABLE "dify_apps" DROP COLUMN "api_key";

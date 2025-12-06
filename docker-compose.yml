@@ -1,0 +1,26 @@
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: space_navi_postgres
+    environment:
+      POSTGRES_DB: space_navi
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "54323:5432"
+    volumes:
+      - space_postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: space_navi_redis
+    ports:
+      - "6380:6379"
+    volumes:
+      - space_redis_data:/data
+    command: redis-server --appendonly yes
+
+volumes:
+  space_postgres_data:
+  space_redis_data:

@@ -1,0 +1,1 @@
+ALTER TABLE "curated_contents" ADD COLUMN "thumbnail_url" text;

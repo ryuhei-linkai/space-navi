@@ -1,0 +1,13 @@
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-t'
+      - 'asia-northeast1-docker.pkg.dev/intelligence-navi/navi-docker/navi-web:latest'
+      - '-f'
+      - 'Dockerfile.web'
+      - '.'
+images:
+  - 'asia-northeast1-docker.pkg.dev/intelligence-navi/navi-docker/navi-web:latest'
+timeout: 1800s
+
